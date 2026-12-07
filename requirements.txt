@@ -1,0 +1,18 @@
+# Prova Final de Big Data
+# Ambiente reprodutivel (Docker: python:3.10-slim + JDK17 + Spark).
+# Todas as versoes sao FIXADAS (pinadas) para garantir determinismo e
+# reprodutibilidade da correcao.
+
+# --- Nucleo Spark e framework de testes ---
+pyspark==3.5.1
+pytest==8.2.2
+hypothesis==6.168.0
+
+# --- Numerico / colunar (interop pandas<->Arrow do Spark; leitura de .parquet) ---
+numpy==1.26.4
+pandas==2.2.2
+pyarrow==15.0.2
+
+# --- ML (estagio ml: treino/avaliacao -> accuracy) ---
+scikit-learn==1.4.2
+

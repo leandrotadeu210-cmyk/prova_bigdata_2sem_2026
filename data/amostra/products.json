@@ -1,0 +1,72 @@
+[
+  {
+    "product_id": 2000,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 373.36,
+    "title": "mega tenis acme"
+  },
+  {
+    "product_id": 2001,
+    "category": "livros",
+    "brand": "acme",
+    "price": 341.58,
+    "title": "premium livro acme"
+  },
+  {
+    "product_id": 2002,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 25.57,
+    "title": "super tenis umbrella"
+  },
+  {
+    "product_id": 2003,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 304.99,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2004,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 118.02,
+    "title": "premium camiseta umbrella"
+  },
+  {
+    "product_id": 2005,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 352.09,
+    "title": "ultra camiseta globex"
+  },
+  {
+    "product_id": 2006,
+    "category": "livros",
+    "brand": "globex",
+    "price": 479.03,
+    "title": "ultra livro globex"
+  },
+  {
+    "product_id": 2007,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 57.39,
+    "title": "ultra camiseta umbrella"
+  },
+  {
+    "product_id": 2008,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 272.75,
+    "title": "basico livro umbrella"
+  },
+  {
+    "product_id": 2009,
+    "category": "moda",
+    "brand": "initech",
+    "price": 416.41,
+    "title": "premium monitor initech"
+  }
+]

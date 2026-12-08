@@ -1,0 +1,11 @@
+.git
+**/__pycache__
+**/.pytest_cache
+.venv
+venv
+aws-lab/data
+aws-lab/infra/.terraform
+**/*.tfstate*
+**/*.tfvars
+.env
+saida

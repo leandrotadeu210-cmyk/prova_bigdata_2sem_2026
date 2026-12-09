@@ -1,0 +1,17 @@
+# Copie para terraform.tfvars (NÃO versionado, está no .gitignore) e preencha.
+# O ARN da LabRole aparece em IAM > Roles > LabRole, ou com:
+#   aws iam get-role --role-name LabRole --query Role.Arn --output text
+# (ou monte com o número da conta de "aws sts get-caller-identity").
+
+lab_role_arn = "arn:aws:iam::000000000000:role/LabRole"
+bucket_name  = "mercadofacil-seu-ra-lab"
+
+# Opcionais (valores padrão mostrados):
+# region               = "us-east-1"
+# projeto              = "mercadofacil"
+# glue_database_name   = "mercadofacil_lab"
+# glue_worker_type     = "G.1X"
+# glue_workers         = 2
+# glue_timeout_minutos = 30
+# preco_maximo         = "1000.00"
+# fonte_eventos        = "jsonl"

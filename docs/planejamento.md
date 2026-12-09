@@ -120,4 +120,13 @@ Decisões de desenho:
 
 ## 8. Revisão ao fim do projeto
 
-_Preenchida ao final; ver abaixo._
+| Planejado | O que aconteceu | Por quê |
+|---|---|---|
+| Uma tabela gold além da receita | Três tabelas gold: receita por categoria, funil por categoria e receita diária | O funil explica a receita (tráfego contra conversão) e a série diária alimenta o dashboard sem ler a silver |
+| Silver particionada por data | Particionada por `ano`/`mes` | 5M eventos a 1 por minuto cobrem cerca de 9,5 anos: por dia seriam cerca de 3.470 partições de KB |
+| Validar tudo no container | Desenvolvimento num ambiente equivalente (Python 3.10 + JDK 17) e validação final no container, sem rede: 11 estágios com código 0, 69 testes passando e job Glue local | O Docker Desktop ficou indisponível durante parte do desenvolvimento; o Structured Streaming não roda no Windows sem `hadoop.dll` |
+| Pipeline chamando `run.sh` por estágio | Orquestrador em Python com uma única SparkSession | Evita 3 partidas de JVM; o código dos estágios é o mesmo |
+| Diagrama no Excalidraw | Diagrama gerado por código (`docs/img/arquitetura.py`) | Fonte versionável e reprodutível; o desenho final mostra também a quarentena e a API |
+
+O desenho de arquitetura não mudou nas camadas. Foram acrescentadas a
+`quarentena/` e as três tabelas gold.

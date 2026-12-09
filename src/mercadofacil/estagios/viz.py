@@ -13,7 +13,7 @@ def montar_dashboard(linhas: list[dict[str, str]]) -> list[tuple[str, str, int, 
     """Devolve [(category, revenue, rank, pct_share)] ordenado por rank."""
     total = sum(float(linha["revenue"]) for linha in linhas)
     resultado = []
-    for linha in sorted(linhas, key=lambda l: int(l["rank"])):
+    for linha in sorted(linhas, key=lambda linha: int(linha["rank"])):
         receita = float(linha["revenue"])
         participacao = receita / total * 100 if total else 0.0
         resultado.append(

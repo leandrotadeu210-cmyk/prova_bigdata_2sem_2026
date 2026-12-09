@@ -99,6 +99,11 @@ def obter_spark():  # -> pyspark.sql.SparkSession
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
     os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
+    # Os workers Python do Spark precisam importar este pacote (funções do RDD).
+    raiz_src = str(Path(__file__).resolve().parents[1])
+    caminhos = os.environ.get("PYTHONPATH", "").split(os.pathsep)
+    if raiz_src not in caminhos:
+        os.environ["PYTHONPATH"] = os.pathsep.join([raiz_src, *filter(None, caminhos)])
 
     from pyspark.sql import SparkSession
 

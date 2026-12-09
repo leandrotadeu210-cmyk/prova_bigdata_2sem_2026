@@ -70,13 +70,13 @@ def rodar_estagios(bruto: Path, trabalho: Path) -> dict[str, Path]:
 
 def montar_resumo(saidas: dict[str, Path]) -> dict[str, Any]:
     """Consolida as saídas dos estágios no formato de `pipeline_summary.json`."""
-    event_counts = {l["event_type"]: int(l["count"]) for l in ler_csv(saidas["stream"])}
+    event_counts = {linha["event_type"]: int(linha["count"]) for linha in ler_csv(saidas["stream"])}
     produtos = json.loads(saidas["nosql"].read_text(encoding="utf-8"))
     usuarios = len(ler_csv(saidas["rdd"]))
-    ranking = sorted(ler_csv(saidas["dw"]), key=lambda l: int(l["rank"]))
-    categorias = [l["category"] for l in ranking]
+    ranking = sorted(ler_csv(saidas["dw"]), key=lambda linha: int(linha["rank"]))
+    categorias = [linha["category"] for linha in ranking]
     acuracia = json.loads(saidas["ml"].read_text(encoding="utf-8"))["accuracy"]
-    contagem = Counter(l["sentiment"] for l in ler_csv(saidas["nlp"]))
+    contagem = Counter(linha["sentiment"] for linha in ler_csv(saidas["nlp"]))
 
     return {
         "event_counts": event_counts,

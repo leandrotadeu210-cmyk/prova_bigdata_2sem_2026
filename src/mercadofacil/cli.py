@@ -17,10 +17,6 @@ from mercadofacil import ESTAGIOS
 log = logging.getLogger("mercadofacil")
 
 
-class ErroEntrada(Exception):
-    """Entrada inválida ou inexistente."""
-
-
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="run.sh",

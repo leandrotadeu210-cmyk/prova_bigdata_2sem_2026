@@ -39,20 +39,20 @@ class Dados:
             raise FileNotFoundError(f"arquivos ausentes em {diretorio}: {faltando}")
 
         receitas = [
-            {"category": l["category"], "revenue": formatar_2casas(float(l["revenue"]))}
-            for l in ler_csv(diretorio / "revenue_by_category.csv")
+            {"category": linha["category"], "revenue": formatar_2casas(float(linha["revenue"]))}
+            for linha in ler_csv(diretorio / "revenue_by_category.csv")
         ]
         self.receitas: list[dict[str, str]] = sorted(receitas, key=lambda r: r["category"])
         self.receita_por_nome: dict[str, dict[str, str]] = {r["category"]: r for r in self.receitas}
 
         top = [
             {
-                "category": l["category"],
-                "revenue": formatar_2casas(float(l["revenue"])),
-                "rank": int(l["rank"]),
-                "pct_share": formatar_2casas(float(l["pct_share"])),
+                "category": linha["category"],
+                "revenue": formatar_2casas(float(linha["revenue"])),
+                "rank": int(linha["rank"]),
+                "pct_share": formatar_2casas(float(linha["pct_share"])),
             }
-            for l in ler_csv(diretorio / "dashboard_dataset.csv")
+            for linha in ler_csv(diretorio / "dashboard_dataset.csv")
         ]
         self.top: list[dict[str, Any]] = sorted(top, key=lambda r: r["rank"])
 

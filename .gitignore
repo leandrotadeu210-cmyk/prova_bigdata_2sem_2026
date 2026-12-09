@@ -30,3 +30,6 @@ credentials
 *.key
 
 .DS_Store
+
+# Saídas locais do pipeline
+saida/

@@ -8,6 +8,11 @@
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+# Git Bash no Windows: terraform.exe e aws.exe não entendem "/c/Users/...";
+# converte para "C:/Users/...", que o bash e os programas do Windows aceitam.
+if command -v cygpath >/dev/null 2>&1; then
+    RAIZ="$(cygpath -m "${RAIZ}")"
+fi
 INFRA="${RAIZ}/aws-lab/infra"
 export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-us-east-1}"
 export AWS_PAGER=""

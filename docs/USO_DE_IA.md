@@ -51,9 +51,27 @@ O pedido foi resolver a prova a partir do enunciado (`README.md`), com estas ins
   - a API, rodando no container, respondeu ao host e encerrou com `SIGTERM`;
   - o job do Glue rodou localmente sobre 200 mil eventos (64 s), e a
     conferência passou (`aws-lab/nuvem.md` §1.2).
-- **Não verificado:**
-  - nada foi executado na AWS: as evidências do Learner Lab precisam ser
-    produzidas pelo aluno.
+- **Execução na AWS (sessão de 09/12/2026, Learner Lab do aluno):**
+  - a pedido do aluno, a IA configurou a AWS CLI com as credenciais
+    temporárias da sessão do Lab, rodou `terraform apply`, os scripts de
+    `aws-lab/scripts/` e o `terraform destroy` em janelas do cmd no computador
+    do aluno, e capturou essas janelas como evidências;
+  - os prints em `aws-lab/evidencias/` são capturas reais dessas execuções;
+    a IA só recortou as imagens e cobriu o número da conta e o `UserId` com
+    retângulos opacos;
+  - o print 01 foi tirado pelo aluno; os demais foram capturados pela IA;
+  - no print 06, o `date -u` foi digitado na mesma janela logo depois do
+    `destroy`, porque o horário do início já tinha rolado para fora da tela;
+  - o print 02 mostra `Resources: 0 added`: a saída original do primeiro
+    `apply` (6 recursos criados) foi apagada por um `cls` antes da captura,
+    e o `apply` foi repetido sobre a infraestrutura já criada;
+  - correção feita durante a execução: `aws-lab/scripts/comum.sh` passou a
+    converter o caminho da raiz com `cygpath`, porque o `terraform.exe` do
+    Windows não aceitava caminhos `/c/...` vindos do Git Bash;
+  - a primeira execução do job no Glue gravou silver e gold, mas terminou em
+    `FAILED` com `SystemExit: 0`: o Glue trata qualquer `SystemExit` como
+    falha. O `aws-lab/job/etl_job.py` passou a só chamar `SystemExit` com
+    código de erro, e o job foi executado de novo.
 - **Números da documentação:** vêm de execuções reais dos scripts sobre a
   amostra e sobre o dataset em escala (seed 42), não de estimativa da IA.
 

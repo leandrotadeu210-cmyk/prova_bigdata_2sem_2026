@@ -713,4 +713,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # No Glue, qualquer SystemExit (mesmo com código 0) marca a execução como
+    # FAILED. Só encerra explicitamente quando há código de erro.
+    codigo = main()
+    if codigo:
+        raise SystemExit(codigo)

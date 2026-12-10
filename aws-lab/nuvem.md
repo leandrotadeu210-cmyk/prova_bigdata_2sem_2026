@@ -186,8 +186,8 @@ Tempo medido (preencher após a execução no Lab):
 | Execução | Volume raw | Workers | Tempo do job (`ExecutionTime`) | DPU-hora |
 |---|---|---|---|---|
 | local (`rodar_local.sh`, Windows, Spark 3.5.1 `local[*]`, JDK 17), 2026-12-07 | 20 mil eventos + 20 sujos (2,5 MB de `events.jsonl`) | - | **83 s** (do início ao fim do processo, incluindo a partida do Spark). Silver de eventos: 341 KB (13,5% do JSONL) | - |
-| Glue, volume pequeno | 200 mil eventos | G.1X × 2 | _a preencher_ | _a preencher_ |
-| Glue, volume completo | 5 milhões de eventos | G.1X × 2 | _a preencher_ | _a preencher_ |
+| Glue, volume pequeno | 200 mil eventos | G.1X × 2 | não executado no Lab (o volume completo foi direto) | - |
+| Glue 4.0, volume completo, 2026-12-09 | 5 milhões de eventos (938,4 MiB em 7 arquivos) | G.1X × 2 | **310 s** (`SUCCEEDED`, 20:55:30 a 21:00:48 BRT) | 310 / 3600 × 2 × 1 = **0,17 DPU-hora** (≈ US$ 0,08 a US$ 0,44/DPU-hora) |
 
 DPU-hora = `ExecutionTime (s) / 3600 × workers × DPU por worker`.
 
@@ -289,7 +289,7 @@ três organizações criadas pelo `scripts/06_comparar_organizacao.sh`:
 
 | Versão | Formato | Partição | Como é criada |
 |---|---|---|---|
-| A `eventos_json` | JSON (texto, uma linha por registro), sem compressão | nenhuma | CTAS do Athena a partir da C |
+| A `eventos_json` | JSON (texto, uma linha por registro), GZIP (padrão do CTAS do Athena) | nenhuma | CTAS do Athena a partir da C |
 | B `eventos_parquet_plano` | Parquet + Snappy | nenhuma | CTAS do Athena a partir da C |
 | C `eventos_silver` | Parquet + Snappy | `ano`/`mes` (Hive, com *partition projection*) | saída do Glue Job |
 
@@ -314,9 +314,28 @@ de eventos. Use a mediana de 3 execuções. Bytes = `DataScannedInBytes`, tempo 
 
 | Versão | Tamanho no S3 | Q1 bytes escaneados | Q1 tempo (ms) | Q2 bytes escaneados | Q2 tempo (ms) |
 |---|---|---|---|---|---|
-| A JSON sem partição | _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ |
-| B Parquet sem partição | _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ |
-| C Parquet particionado | _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ |
+| A JSON (GZIP) sem partição | 87,6 MiB | 91.844.424 (87,6 MiB) | 13.746 | 91.844.424 (87,6 MiB) | 14.866 |
+| B Parquet sem partição | 93,9 MiB | 22.261.218 (21,2 MiB) | 1.403 | 22.254.775 (21,2 MiB) | 1.059 |
+| C Parquet particionado | 94,5 MiB | 200.871 (196 KiB) | 487 | 22.499.065 (21,5 MiB) | 1.912 |
+
+Medido em 2026-12-10 (00:06 a 00:10 UTC), Athena engine v3, workgroup `primary`,
+3 execuções por consulta (tempos individuais no print `aws-lab/evidencias/07-athena-comparacao.png`
+e no log do script). Resultado das consultas igual nas três versões: Q1 = 4.416
+compras, receita 1.142.122,57; Q2 = 3.002.011 views, 1.497.651 add_to_cart,
+500.338 purchases.
+
+**Leitura dos números medidos:**
+
+- **A x C, Q1 (pedido do enunciado):** 91,8 MB contra 0,2 MB escaneados, ou
+  seja, **~457 vezes menos bytes** (e custo) e **~28 vezes menos tempo**
+  (13,7 s contra 0,49 s).
+- **Formato (A para B):** na Q2 o Parquet escaneou 4,1 vezes menos bytes e foi
+  14 vezes mais rápido, mesmo com os arquivos ocupando quase o mesmo espaço
+  (o JSON saiu com GZIP). O ganho vem de ler só as colunas usadas e de não
+  precisar *parsear* texto.
+- **Partição (B para C):** na Q1 a partição cortou os bytes de 22,3 MB para
+  0,2 MB (~111 vezes, perto do ~1/115 esperado). Na Q2, sem filtro, B e C
+  escanearam praticamente o mesmo volume, como previsto.
 
 **Por que a diferença ocorre (o que esperar e conferir nos números):**
 
